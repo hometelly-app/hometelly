@@ -1,0 +1,67 @@
+plugins { id 'com.android.application' version '9.1.1'; id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10' }
+
+// Release signing comes only from the environment, never from files in this repository.
+// Without all four variables, assembleRelease produces an UNSIGNED apk.
+def releaseKeystore = System.getenv('HOMETELLY_KEYSTORE')
+def releaseSigning = releaseKeystore && System.getenv('HOMETELLY_KEYSTORE_PASSWORD') &&
+    System.getenv('HOMETELLY_KEY_ALIAS') && System.getenv('HOMETELLY_KEY_PASSWORD')
+
+android {
+    namespace 'tv.home.live'
+    compileSdk 36
+    buildFeatures { compose true; buildConfig true }
+    defaultConfig {
+        applicationId 'tv.home.live'
+        minSdk 26
+        targetSdk 36
+        versionCode 18
+        versionName '0.4.0-beta.1'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // Lint issues present since the 0.3.3 baseline (remote-key handling in MainActivity.dispatchKeyEvent)
+    // are recorded in lint-baseline.xml. Remote behaviour is frozen for the beta. New issues still fail.
+    lint { baseline = file('lint-baseline.xml') }
+    // Keep the signing block out of the apk so the build does not embed an opaque blob.
+    dependenciesInfo { includeInApk = false; includeInBundle = false }
+    if (releaseSigning) {
+        signingConfigs {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('HOMETELLY_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('HOMETELLY_KEY_ALIAS')
+                keyPassword System.getenv('HOMETELLY_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // Minification is off on purpose: it is untested with Media3 and playback has priority.
+            minifyEnabled false
+            if (releaseSigning) signingConfig signingConfigs.release
+        }
+    }
+}
+dependencies {
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation platform('androidx.compose:compose-bom:2025.04.01')
+    implementation 'androidx.compose.material3:material3'
+    implementation 'io.coil-kt:coil-compose:2.7.0'
+    implementation 'androidx.activity:activity-ktx:1.10.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    ['exoplayer','exoplayer-hls','datasource-okhttp','ui'].each {
+        implementation "androidx.media3:media3-$it:1.6.1"
+    }
+    testImplementation 'junit:junit:4.13.2'
+    // Guava arrives transitively through Media3 1.6.1 (33.3.1-android). That version is affected by
+    // GHSA-xxph-c9ww-hj94. Raise only this one artifact. Nothing else is upgraded.
+    constraints {
+        implementation('com.google.guava:guava:33.7.2-android') {
+            because 'GHSA-xxph-c9ww-hj94: unsafe deserialization allocation, fixed in 33.7.2-android'
+        }
+    }
+}

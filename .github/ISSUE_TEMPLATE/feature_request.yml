@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy: this issue is public.** Do not post playlist, guide, stream or server addresses, user names, passwords, tokens, IP addresses, device serial numbers, channel lists, or screenshots or logs that show them. Check any Diagnostics file before pasting it, and remove anything private.
+        HomeTelly is a lightweight player for sources you supply. It will not add content, accounts, advertising, analytics, video on demand or server features. Requests inside that scope are welcome.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations: { required: true }
+  - type: textarea
+    id: remote
+    attributes:
+      label: How would it work with a TV remote?

@@ -1,0 +1,61 @@
+name: Playback and codec compatibility
+description: A channel shows frozen or black video, has no sound, stutters or fails to start
+labels: [playback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy: this issue is public.** Do not post playlist, guide, stream or server addresses, user names, passwords, tokens, IP addresses, device serial numbers, channel lists, or screenshots or logs that show them. Check any Diagnostics file before pasting it, and remove anything private.
+        First read COMPATIBILITY.md: 10-bit H.264 streams are a known cause of frozen video with sound. Run FFprobe on a capture and report the profile and pix_fmt.
+        The most useful information is the Diagnostics file (Menu > Diagnostics > OK) saved during the problem, and whether another player on the same network plays the same channel.
+  - type: input
+    id: version
+    attributes:
+      label: HomeTelly version
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes:
+      label: TV or streaming device and Android version
+    validations: { required: true }
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: Symptom
+      options:
+        - Video frozen, audio continues
+        - Black screen, audio continues
+        - No audio
+        - Stutters or drops frames
+        - Fails to start or reconnects repeatedly
+        - Other
+    validations: { required: true }
+  - type: dropdown
+    id: scope
+    attributes:
+      label: How many channels are affected?
+      options: [One channel, Some channels, All channels]
+    validations: { required: true }
+  - type: dropdown
+    id: other_player
+    attributes:
+      label: Does the same channel play in another player (for example VLC) on the same network?
+      options: [Yes, No, Not tested]
+    validations: { required: true }
+  - type: dropdown
+    id: delivery
+    attributes:
+      label: Settings > Delivery
+      options: [Auto, HLS, MPEG-TS]
+  - type: textarea
+    id: stream
+    attributes:
+      label: Stream details you know (no addresses)
+      description: FFprobe profile and pix_fmt (for example High / yuv420p), codec (H.264, HEVC, MPEG-2), resolution, frame rate, interlaced or not, audio codec, HLS or MPEG-TS, whether a transcoder such as Tunarr produces it.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics file content
+      description: Check it for private information first.
+      render: text
+    validations: { required: true }

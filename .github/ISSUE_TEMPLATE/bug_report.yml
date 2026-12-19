@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in HomeTelly does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy: this issue is public.** Do not post playlist, guide, stream or server addresses, user names, passwords, tokens, IP addresses, device serial numbers, channel lists, or screenshots or logs that show them. Check any Diagnostics file before pasting it, and remove anything private.
+  - type: input
+    id: version
+    attributes:
+      label: HomeTelly version
+      placeholder: "0.4.0-beta.1"
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes:
+      label: TV or streaming device and Android version
+      placeholder: "Chromecast with Google TV HD, Android 14"
+    validations: { required: true }
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source type
+      options: [Tunarr, M3U playlist]
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations: { required: true }
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (optional)
+      description: Menu > Diagnostics > OK saves a file. Check it, then paste the content here.
+      render: text

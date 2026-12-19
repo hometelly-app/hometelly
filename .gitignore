@@ -1,0 +1,51 @@
+# Build outputs and caches
+build/
+.gradle/
+.kotlin/
+.local/
+local.properties
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Signing material and secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+.env
+.env.*
+
+# Packages, device captures and private data
+*.apk
+*.aab
+*.idsig
+*.zip
+*.rar
+*.tgz
+*.m3u
+*.m3u8
+xmltv*.xml
+*.xmltv
+/releases/
+/captures/
+/screenshots/
+/diagnostics/
+HomeTelly-*.txt
+HomeTV-*.txt
+
+# Node
+node_modules/
+
+# OS
+Thumbs.db
+.DS_Store
+/dist/
+tools/local-env.ps1
